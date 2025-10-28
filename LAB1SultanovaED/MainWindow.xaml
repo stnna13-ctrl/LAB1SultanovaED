@@ -1,0 +1,125 @@
+﻿<Window x:Class="LAB1SultanovaED.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LAB1SultanovaED"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="550" Width="450"
+        MinWidth="450" MinHeight="550">
+
+    <Window.Resources>
+
+        <Style x:Key="osnovnoyStil" TargetType="Control">
+            <Setter Property="Control.FontFamily" Value="Verdana" />
+            <Setter Property="Control.Margin" Value="10" />
+            <Setter Property="Control.FontSize" Value="12" />
+        </Style>
+
+        <Style x:Key="poleStyle" TargetType="TextBox" BasedOn="{StaticResource osnovnoyStil}">
+            <Setter Property="Control.Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0">
+                        <GradientStop Color="LightBlue" Offset="0" />
+                        <GradientStop Color="White" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Control.Height" Value="30" />
+        </Style>
+
+        <Style x:Key="knopkaRoditel" TargetType="Button">
+            <Setter Property="Button.Background">
+                <Setter.Value>
+                    <RadialGradientBrush GradientOrigin="0.4,0.1">
+                        <GradientStop Color="Blue" Offset="0" />
+                        <GradientStop Color="LightSkyBlue" Offset="1" />
+                    </RadialGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Button.Foreground" Value="White" />
+            <Setter Property="Button.FontWeight" Value="Bold" />
+        </Style>
+
+        <Style x:Key="knopkaStyle" TargetType="Button" BasedOn="{StaticResource knopkaRoditel}">
+            <Setter Property="Button.BorderBrush" Value="Red" />
+            <Setter Property="Button.BorderThickness" Value="2" />
+        </Style>
+
+        <Style x:Key="textZagolovka" TargetType="TextBlock">
+            <Setter Property="Control.FontSize" Value="16" />
+            <Setter Property="Control.FontWeight" Value="Bold" />
+            <Setter Property="Control.Foreground" Value="Blue" />
+            <Setter Property="Control.HorizontalAlignment" Value="Center" />
+            <Setter Property="Control.Margin" Value="0,0,0,15" />
+        </Style>
+
+        <Style x:Key="zhurnalStyle" TargetType="GroupBox">
+            <Setter Property="Control.BorderBrush" Value="Blue" />
+            <Setter Property="Control.BorderThickness" Value="2" />
+            <Setter Property="Control.Margin" Value="0,10,0,0" />
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="10" Background="WhiteSmoke">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" 
+                   Text="Пересчёт цены в евро"
+                   Style="{StaticResource textZagolovka}"/>
+
+        <StackPanel Grid.Row="1" Width="280">
+            <TextBlock Text="Наименование товара"/>
+            <TextBox x:Name="TxtTovar" 
+                     Style="{StaticResource poleStyle}"
+                     ToolTip="Введите полное наименование товара"
+                     PreviewTextInput="TxtTovar_PreviewTextInput"
+                     PreviewKeyDown="TxtTovar_PreviewKeyDown"/>
+
+            <TextBlock Text="Цена (руб.)"/>
+            <TextBox x:Name="TxtCenaRub" 
+                     Style="{StaticResource poleStyle}"
+                     ToolTip="Введите цену товара (в рублях)"
+                     PreviewTextInput="TxtCenaRub_PreviewTextInput"
+                     PreviewKeyDown="TxtCenaRub_PreviewKeyDown"/>
+
+            <TextBlock Text="Изготовитель"/>
+            <TextBox x:Name="TxtIzgot" 
+                     Style="{StaticResource poleStyle}"
+                     ToolTip="Введите изготовителя"/>
+
+            <Button x:Name="BtnVichislit" 
+                    Content="Пересчитать в €"
+                    Style="{StaticResource knopkaStyle}"
+                    Click="BtnVichislit_Click"
+                    ToolTip="Нажмите, чтобы пересчитать цену в евро"/>
+        </StackPanel>
+
+        <GroupBox Grid.Row="2" 
+                  Header="Журнал" 
+                  Style="{StaticResource zhurnalStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal" Margin="6" Grid.Row="0">
+                    <TextBlock Text="Цена в евро: " FontWeight="Bold"/>
+                    <TextBlock x:Name="LblCenaEur" Margin="6,0,0,0"/>
+                </StackPanel>
+
+                <TextBox x:Name="TxtZurnal" 
+                         Grid.Row="1" Margin="6"
+                         IsReadOnly="True" 
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"/>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
